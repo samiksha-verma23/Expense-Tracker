@@ -16,7 +16,7 @@
             <h3>Welcome Back!</h3>
             <p>Login to manage your expenses.</p>
 
-            <form action="#" method="POST">
+            <form id="login-form">
                 <div class="input-group">
                     <label for="email">Email</label>
                     <input
@@ -50,6 +50,14 @@
             </form>
         </div>
     </div>
-    
+    <script>
+    const loginForm = document.getElementById("login-form");
+
+    loginForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    window.location.href = "dashboard.html";
+    });
+    </script>
+  
 </body>
 </html>
