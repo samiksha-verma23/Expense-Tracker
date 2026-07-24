@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Dashboard</title>
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard">
+        <header class="dashboard-header">
+            <h1>Expense Tracker</h1>
+            <button class="logout-btn">
+                Logout
+            </button>
+        </header>
+        <section class ="summary-section">
+            <div class="summary-card income-card">
+                <h3>Total Income</h3>
+                <p id="total-income" class="income-value">₹0</p>
+            </div>
+            <div class="summary-card expense-card">
+                <h3>Total Expense</h3>
+                <p id="total-expense" class="expense-value">₹0</p>
+            </div>
+            <div class="summary-card balance-card">
+                <h3>Current Balance</h3>
+                <p id="current-balance" class="balance-value">₹0</p>
+            </div>
+        </section>
+
+        <section class="income-form-section">
+            <h2>Add Income</h2>
+            <form id="income-form">
+                <div class="form-group">
+                    <label for ="income-source">Income Source</label>
+                    <input 
+                        type ="text"
+                        id="income-source"
+                        placeholder="Enter income source"
+                        required>
+                </div>
+                <div class="form-group">
+                    <label for="income-amount">Amount</label>
+                    <input 
+                        type="number"
+                        id="income-amount"
+                        placeholder="Enter amount"
+                        min="0"
+                        required>
+                </div>
+                <button type="submit" class="income-btn">
+                    Add Income
+                </button>
+            </form>
+        </section>
+        <section class="expense-form-section">
+            <h2>Add New Expense</h2>
+            <form id="expense-form">
+                <div class="form-group">
+                    <label for="expense-name">Expense Name</label>
+                    <input
+                        type="text"
+                        id="expense-name"
+                        placeholder="Enter expense name"
+                        required>
+                </div>
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Health">Health</option>
+                        <option value="Education">Education</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </div>
+                <div class ="form-group">
+                    <label for="expense-amount">Amount</label>
+                    <input 
+                        type="number"
+                        id="expense-amount"
+                        placeholder="Enter amount"
+                        min="0"
+                        step="0.01"
+                        required>
+                </div>
+                <div class="form-group">
+                    <label for="expense-date">Date</label>
+                    <input 
+                        type="date"
+                        id="expense-date"
+                        required>
+                </div>
+                <button type="submit">
+                    Add Expense
+                </button>
+            </form>
+        </section>
+        <section class="expense-history">
+            <h2>Expense History</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Expense</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="expense-list">
+
+                </tbody>
+            </table>
+        </section>
+    </div>
+<script src="script.js"></script>
+</body>
+</html>
