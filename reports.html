@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Reports</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard">
+
+    <header class="dashboard-header">
+
+        <h1>Expense Reports</h1>
+
+        <a href="dashboard.html" class="logout-btn">
+            ← Dashboard
+        </a>
+
+    </header>
+
+    <section class="report-filter-section">
+
+        <h2>Select Report</h2>
+
+        <div class="quick-filters">
+
+            <button class="filter-btn" data-filter="thisWeek">
+                This Week
+            </button>
+
+            <button class="filter-btn" data-filter="lastWeek">
+                Last Week
+            </button>
+
+            <button class="filter-btn" data-filter="thisMonth">
+                This Month
+            </button>
+
+            <button class="filter-btn" data-filter="lastMonth">
+                Last Month
+            </button>
+
+            <button class="filter-btn" data-filter="custom">
+                Custom Range
+            </button>
+
+        </div>
+
+    </section>
+
+    <section class="custom-range-section">
+
+        <h2>Custom Date Range</h2>
+
+        <form id="report-form">
+
+            <div class="form-group">
+
+                <label for="from-date">From</label>
+
+                <input
+                    type="date"
+                    id="from-date"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="to-date">To</label>
+
+                <input
+                    type="date"
+                    id="to-date"
+                    required>
+
+            </div>
+
+            <button type="submit" class="generate-report-btn">
+                 Generate Report
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="report-result">
+
+        <div class="summary-section">
+
+            <div class="summary-card">
+
+                <h3>Total Spent</h3>
+
+                <p id="report-total-expense">
+                    ₹0
+                </p>
+
+            </div>
+
+        </div>
+
+        <section class="expense-history">
+
+            <h2>Category Breakdown</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Category</th>
+
+                        <th>Total</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="category-report">
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <section class="expense-history">
+
+            <h2>Highest Spending Category</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Category</th>
+
+                        <th>Amount</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="highest-category">
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <section class="expense-history">
+
+            <h2>Transactions Included</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Expense</th>
+
+                        <th>Category</th>
+
+                        <th>Amount</th>
+
+                        <th>Date</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="report-transactions">
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </section>
+
+</div>
+
+<script src="report.js"></script>
+
+</body>
+</html>

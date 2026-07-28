@@ -23,9 +23,14 @@
     <div class="dashboard">
         <header class="dashboard-header">
             <h1>Expense Tracker</h1>
-            <button class="logout-btn">
-                Logout
-            </button>
+            <div class="header-buttons">
+                <button class="reset-btn" id="reset-data-btn">
+                    Reset Data
+                </button>
+                <button class="logout-btn">
+                    Logout
+                </button>
+            </div>
         </header>
         <section class ="summary-section">
             <div class="summary-card income-card">
@@ -39,6 +44,19 @@
             <div class="summary-card balance-card">
                 <h3>Current Balance</h3>
                 <p id="current-balance" class="balance-value">₹0</p>
+            </div>
+        </section>
+        
+        <section class="report-section">
+            <h2>Reports</h2>
+            <div class="report-card">
+                <div>
+                    <h3>📊Expense Reports</h3>
+                    <p>View weekly, monthly and custom expense reports.</p>
+                </div>
+                <a href="reports.html" class="view-report-btn">
+                    View →
+                </a>
             </div>
         </section>
 

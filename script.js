@@ -1,5 +1,7 @@
 const expenseForm = document.getElementById("expense-form");
-const submitButton = expenseForm.querySelector("button[type='submit']");
+const submitButton = expenseForm
+    ? expenseForm.querySelector("button[type='submit']")
+    : null;
 const expenseName = document.getElementById("expense-name");
 const category = document.getElementById("category");
 const expenseAmount = document.getElementById("expense-amount");
@@ -11,6 +13,7 @@ const currentBalance = document.getElementById("current-balance");
 const incomeForm = document.getElementById("income-form");
 const incomeSource = document.getElementById("income-source");
 const incomeAmount = document.getElementById("income-amount");
+const resetDataBtn = document.getElementById("reset-data-btn");
 
 let income = 0;
 let expense = 0;
@@ -30,9 +33,11 @@ function saveToLocalStorage(){
 function updateSummary() {
 
     balance = income - expense;
-
-    totalIncome.textContent = `₹${income}`;
-    totalExpense.textContent = `₹${expense}`;
+    if(totalIncome)
+        totalIncome.textContent = `₹${income}`;
+    if(totalExpense)
+        totalExpense.textContent = `₹${expense}`;
+    if(currentBalance)
     currentBalance.textContent = `₹${balance}`;
 
 }
@@ -83,63 +88,65 @@ function addExpenseToTable(expenseData){
 // ---------------------------
 // Income Event Listener
 // ---------------------------
-incomeForm.addEventListener("submit",function(event){
-    event.preventDefault();
-    const amount = Number(incomeAmount.value);
-    income = income + amount;
-    updateSummary();
-    saveToLocalStorage();
-    incomeForm.reset();
-});
+if (incomeForm) {
+    incomeForm.addEventListener("submit", function(event){
+        event.preventDefault();
+        const amount = Number(incomeAmount.value);
+        income += amount;
+        updateSummary();
+        saveToLocalStorage();
+        incomeForm.reset();
+    });
+}
 
 // ---------------------------
 // Expense Event Listener
 // ---------------------------
-expenseForm.addEventListener("submit",function(event){
-    event.preventDefault();
-    const name = expenseName.value;
-    const expenseCategory = category.value;
-    const amount = Number(expenseAmount.value);
-    const selectedDate = new Date(expenseDate.value);
 
-    const date = selectedDate.toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "short",
-    year: "numeric"
+if (expenseForm) {
+    expenseForm.addEventListener("submit", function(event){
+        event.preventDefault();
+        const name = expenseName.value;
+        const expenseCategory = category.value;
+        const amount = Number(expenseAmount.value);
+        const date = expenseDate.value;
+        const expenseData = {
+            name: name,
+            category: expenseCategory,
+            amount: amount,
+            date: date
+        };
+        // ADD NEW EXPENSE
+        if (editIndex === -1){
+            expenses.push(expenseData);
+            expense += amount;
+            addExpenseToTable(expenseData);
+        }
+        
+        else{
+            expense -= expenses[editIndex].amount;
+            expense += amount;
+            expenses[editIndex] = expenseData;
+            editIndex = -1;
+            submitButton.textContent = "Add Expense";
+            renderExpenses();
+        }
+        updateSummary();
+        saveToLocalStorage();
+        expenseForm.reset();
+        document.querySelector(".expense-history").scrollIntoView({
+            behavior:"smooth"
+        });
     });
-    const expenseData ={
-        name: name,
-        category: expenseCategory,
-        amount: amount,
-        date: date
-    };
+}
 
-    if (editIndex === -1){
-        expenses.push(expenseData);
-        expense +=amount;
-        addExpenseToTable(expenseData);
-    }else{
-        expense-= expenses[editIndex].amount;
-        expense += amount;
-        expenses[editIndex] = expenseData;
-        editIndex = -1;
-        submitButton.textContent = "Add Expense";
-        renderExpenses();
-    }
-    updateSummary();
-    saveToLocalStorage();
-
-    expenseForm.reset();
-});
-
-function renderExpenses() {
-
+function renderExpenses(){
+    if(!expenseList) return;
     expenseList.innerHTML = "";
-
-    expenses.forEach(function(expenseData) {
+    expenses.forEach(function(expenseData){
         addExpenseToTable(expenseData);
     });
-
+    
 }
 
 // ============================
@@ -159,3 +166,18 @@ if(savedExpenses){
     expenses = savedExpenses;
 }
 renderExpenses();
+
+if(resetDataBtn){
+    resetDataBtn.addEventListener("click",function(){
+        const confirmReset = confirm(
+            "Are you sure you want to delete all Income and Expense data?\n\nThis action cannot be undone."
+        );
+        if(confirmReset){
+            localStorage.removeItem("expense");
+            localStorage.removeItem("data");
+            localStorage.removeItem("balance");
+            alert("All data has been deleted successfully");
+            location.reload();
+        }
+    });
+}
