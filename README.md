@@ -1,45 +1,41 @@
-# 💰 Personal Expense Tracker
+# 💰 Expense Tracker
 
-A responsive Expense Tracker built using **HTML, CSS, and JavaScript** to manage income, expenses, and spending reports.
+A responsive Expense Tracker built using **HTML, CSS, and JavaScript** to manage income and expenses.
 
 ## ✨ Features
 
-* 🔐 Login Page
-* 💵 Add Income
-* 📝 Add, Edit & Delete Expenses
-* 📊 Income, Expense & Balance Summary
-* 📋 Expense History
-* 📈 Weekly, Monthly & Custom Reports
-* 📂 Category-wise Expense Summary
-* 🏆 Highest Spending Category
-* 🔄 Reset Data
-* 💾 Local Storage Support
-* 📱 Responsive UI
+- 🔐 Login & Sign Up
+- 💵 Add Income
+- 📝 Add, Edit & Delete Expenses
+- 📊 Income, Expense & Balance Summary
+- 📋 Expense History
+- 📈 Weekly & Monthly Reports
+- 💾 Local Storage Support
+- 📱 Responsive Design
 
 ## 🛠️ Tech Stack
 
-* HTML5
-* CSS3
-* JavaScript
-* Local Storage API
+- HTML
+- CSS
+- JavaScript
+- Local Storage API
+
+## 🚀 Live Demo
+
+👉 https://samiksha-verma23.github.io/Expense-Tracker/
 
 ## 📂 Files
 
-```text
-index.html
-dashboard.html
-weekly-summary.html
-style.css
-script.js
-report.js
-```
+- index.html
+- signup.html
+- dashboard.html
+- reports.html
+- style.css
+- login.js
+- signup.js
+- script.js
+- reports.js
 
-## 🚀 How to Run
+## 👩‍💻 Developed By
 
-1. Download or clone the repository.
-2. Open `index.html` in your browser.
-3. Start tracking your income and expenses.
-
----
-
-**Developed by Samiksha Verma**
+**Samiksha Verma**
